@@ -1,0 +1,14 @@
+# Example deny-list. Copy to pipeline/denylist.local.txt (gitignored) and replace these terms with
+# your own: names you must never publish (an employer's clients, internal project names, colleagues)
+# and markers from private notes. `npm run content` and `npm run build` refuse to run without it.
+#
+# Format: one term per line; '#' starts a comment.
+# Matching: whole-word (no letter/digit/_ directly before or after), case-insensitive.
+# A term with no lowercase letters (e.g. an acronym) is matched case-sensitively.
+# Prefix 'cs:' to force case-sensitive matching for any term.
+# Prefix 'sub:' to match anywhere, even inside a longer word or identifier (use it for internal
+# project names, which turn up as prefixes and suffixes: name_utils, NameClient). Prefixes combine.
+Acme Client Corp
+ZQX
+cs:ProjectCodename
+sub:codename

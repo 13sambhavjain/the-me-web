@@ -1,0 +1,469 @@
+{
+  "meta": {
+    "version": 1,
+    "generated": "2026-12-05",
+    "rules": "Facts only. Estimates are phrased as approximate and ongoing work as ongoing. Employer client and internal project names are kept generic.",
+    "levelScale": {
+      "strong": "my daily tools; I can go deep and defend design choices",
+      "working": "I have built real things with it",
+      "familiar": "learned it, basic or rusty"
+    }
+  },
+
+  "profile": {
+    "name": "Sambhav Jain",
+    "headline": "Software engineer · Python tooling, protocols & applied AI",
+    "tagline": "I build tools that take repetitive work off people's plates.",
+    "shortBio": "I'm a software engineer at L&T Technology Services in India, building Python tooling for automotive-audio engineering teams: a framework that talks to car ECUs over CAN, UDS and serial, and a desktop tool that, by the team's estimate, cuts testers' manual effort by close to 90%. On my own time I build open-source AI developer tools, a clinic app, and an independent study of AI phone agents.",
+    "longBio": [
+      "I call Indore home. I spent my early school years in a small town in Madhya Pradesh with no internet, moved to an English-medium school in Indore, and earned a B.E. in Computer Engineering at IET-DAVV (CGPA 8.07/10). My first project, before college, was a periodic-table website in plain HTML: more than 100 hand-written pages.",
+      "My interest in software grew as I got good at it. Python clicked during my first months at L&T, when I read the official docs and the Zen of Python properly for the first time. It has been my main language ever since.",
+      "At L&T my first tasks were running hardware-in-the-loop tests. Within months I was building the team's tooling instead. I wrote a modular Python framework that puts CAN, UDS and serial protocol libraries behind one clean API, designed so a test step is ideally a single line. Then, largely single-handedly, I built a desktop tool that maps high-level audio-tuning parameters to the low-level DSP addresses they resolve to, so testers no longer trace that mapping by hand.",
+      "Everything I build follows the same idea: find imposed, repetitive work and engineer it away, so people can spend their effort on what they choose. That's also why I like open source, and why I'm an AI optimist. My current side work is about trusting AI tools: an open-source plugin that gives AI coding sessions a durable memory of the project, and a study of when it is safe to replay a recorded AI agent's actions after an app has changed.",
+      "Away from code, I led my college chess team in an intra-university tournament, play badminton, enjoy logic puzzles, and like to discuss philosophy."
+    ],
+    "location": "India",
+    "email": "13sambhavjain@gmail.com",
+    "phone": "+91-9009306660",
+    "links": {
+      "github": "https://github.com/13sambhavjain",
+      "linkedin": "https://www.linkedin.com/in/13sambhavjain",
+      "pypi": "https://pypi.org/project/cubekit/"
+    }
+  },
+
+  "currently": {
+    "role": "Engineer at L&T Technology Services",
+    "focus": ["AI engineering", "ML systems", "Developer tooling"],
+    "openTo": [
+      "Software engineering roles: Python, developer tooling, AI engineering",
+      "Open-source collaboration"
+    ],
+    "building": [
+      { "projectId": "opdly", "note": "Clinic app prototype: 9 of 10 planned slices working end to end, made-up data only" },
+      { "projectId": "droidmacro", "note": "Independent study of AI phone agents; interim report published, study ongoing" }
+    ]
+  },
+
+  "experience": [
+    {
+      "id": "ltts-engineer",
+      "company": "L&T Technology Services",
+      "role": "Engineer",
+      "employmentType": "Full-time",
+      "start": "2026-03",
+      "end": null,
+      "period": "Mar 2026 – Present",
+      "location": "Mysore, India",
+      "client": "Tier-1 automotive-audio company",
+      "summary": "Building, largely single-handedly, the desktop tool engineers use to drive and check car-audio tuning, while extending the team's protocol framework.",
+      "highlights": [
+        "Built, largely single-handedly, a PySide desktop tool that bridges high-level audio-tuning parameters to the low-level DSP memory addresses they resolve to, which, by the team's estimate, cuts testers' manual effort by close to 90%.",
+        "Solved its hardest problem, an ambiguous many-to-many parameter-to-address mapping, by tracing legacy code to a mapping API inside the ECU software and reusing that API instead of re-implementing the mapping.",
+        "Integrated that stateful API into the Python tool as a long-lived subprocess, and designed the concurrency: protocol client on its own worker thread, mapping API in a separate process, extra threads for parsing, so the GUI stays responsive.",
+        "Made it self-configuring: it ingests a full ECU software release plus the target car type, then offers both high-level tuning control and a direct low-level memory view, with live protocol consoles and per-session logs.",
+        "Extended it on client feedback with record-and-replay of executed test steps, live inspection of parsed data, and runtime editing straight from the GUI."
+      ],
+      "tech": ["Python", "PySide (Qt)", "Threading", "Subprocess IPC", "Reverse engineering", "Serial protocols"],
+      "motif": "A garage with a giant mixing console: moving a slider moves the speaker cones of the parked car, and a hatch in the floor opens onto the 'low-level view' of glowing memory addresses."
+    },
+    {
+      "id": "ltts-associate",
+      "company": "L&T Technology Services",
+      "role": "Associate Engineer",
+      "employmentType": "Full-time",
+      "start": "2024-12",
+      "end": "2026-02",
+      "period": "Dec 2024 – Feb 2026",
+      "location": "Mysore, India",
+      "client": "Tier-1 automotive-audio company",
+      "summary": "My first tasks were running hardware-in-the-loop tests on car-amplifier ECUs. Within months I was building the team's tooling instead.",
+      "highlights": [
+        "Designed a modular Python framework that wraps python-can, udsoncan, isotp and pyserial into unified protocol clients with one clean API across CAN, UDS and serial.",
+        "Designed it so each test step is ideally a single line plus a short context-manager header. Scripts written that way are a fraction of the length of the legacy ones, which ran to hundreds of lines; on the legacy rigs even a simple message test took 70 to 80 lines.",
+        "Built a configuration-driven core with plugin-style extensions so teams add custom protocol behaviour without touching core code, plus type-safe config templates for IDE support and structured, timestamped logs per run and per protocol.",
+        "Reverse-engineered a proprietary serial protocol before its documentation was available to me, then built a threaded Python client with automatic USB-port detection that replaced a manual vendor tool on the test bench.",
+        "Turned a protocol specification of hundreds of commands into a generated, typed Python command layer, with a CLI code generator that rebuilds the classes whenever the tracked command data changes.",
+        "Extended coverage to the A2B audio bus, oscilloscope-based audio measurement and multi-frame CAN messaging. The framework was adopted across 6 teams (about 21 engineers), and I became the team's go-to engineer for code.",
+        "Built a multi-stage Python pipeline that extracts ASTs and function call graphs from C source, diffs them between software versions, and traces each change's impact through dependent functions to point engineering review at high-impact code."
+      ],
+      "tech": ["Python", "python-can", "udsoncan", "isotp", "pyserial", "CAN", "UDS", "Code generation", "Static analysis", "Threading"],
+      "motif": "A test-bench workshop: an ECU box wired into the road by CAN cables, where each test step is a single road tile you drive over."
+    },
+    {
+      "id": "walkover",
+      "company": "Walkover",
+      "role": "Plugin Development Intern",
+      "employmentType": "Internship",
+      "start": "2024",
+      "end": "2024",
+      "period": "2024",
+      "location": "Indore, India (on-site)",
+      "client": null,
+      "summary": "Extended a workflow-automation product with new integrations.",
+      "highlights": [
+        "Built plugins for a Zapier-like workflow-automation product, extending it with new integrations.",
+        "Integrated third-party APIs to exchange data between the automation system and external services."
+      ],
+      "tech": ["REST APIs", "Workflow automation"],
+      "motif": "A small junction where coloured pipes connect different app buildings."
+    },
+    {
+      "id": "fox-trading",
+      "company": "Fox Trading",
+      "role": "Machine Learning Intern",
+      "employmentType": "Internship",
+      "start": "2024-02",
+      "end": "2024-05",
+      "period": "Feb – May 2024",
+      "location": "Remote",
+      "client": null,
+      "summary": "Studied and implemented machine-learning algorithms on small datasets.",
+      "highlights": [
+        "Implemented machine-learning algorithms on small datasets to draw insights from them.",
+        "Practised the full loop: data preprocessing, model training and evaluation."
+      ],
+      "tech": ["Machine learning", "Data preprocessing", "Model evaluation"],
+      "motif": "A small trading desk where tickers scroll past and a model's predictions light up one by one."
+    }
+  ],
+
+  "projects": [
+    {
+      "id": "droidmacro",
+      "title": "DroidMacro",
+      "oneLiner": "When a recorded AI phone-agent run is replayed after the app has changed, what does it destroy?",
+      "description": "An independent study on Google's AndroidWorld benchmark. Successful runs of a baseline LLM agent are recorded, then replayed later with no model calls under three kinds of UI drift. I compare blind replay (press the recorded position) with checked replay (act only if the recorded element is on screen exactly once), and count wrong-target irreversible actions from a before-and-after inventory of the device rather than trusting the benchmark's own validator.",
+      "highlights": [
+        "With the recorded target gone, blind replay deleted the wrong item in 17 of 30 runs. Checked replay did so in 3 of 30.",
+        "Those 3 matched a calendar event with the same title at a different time. The lesson: a check is only as safe as what it records.",
+        "Every reported figure is generated by a script from raw traces and pinned by tests. The interim report, code and data are public."
+      ],
+      "tech": ["Python", "AndroidWorld", "Android emulator", "LLM APIs", "pytest"],
+      "links": { "github": "https://github.com/13sambhavjain/DroidMacro", "demo": null },
+      "year": 2026,
+      "period": "Aug 2026 – ongoing",
+      "status": "ongoing (interim report)",
+      "category": "AI research",
+      "featured": true,
+      "motif": "A phone the size of a building. Two ghost cars replay a recorded route: the checked one stops at a 'mismatch' barrier, the blind one ploughs into a decoy."
+    },
+    {
+      "id": "ctx-kit",
+      "title": "ctx-kit & read-guard",
+      "oneLiner": "Open-source Claude Code plugins that give AI coding sessions a cheap, durable memory of the project.",
+      "description": "A plugin marketplace with two independent plugins. ctx-kit keeps a project's context in a tree of small markdown notes that the model opens only when it needs them, records decisions as ADRs, and hands work between sessions without losing anything. read-guard stops paying twice for file contents: an unchanged re-read becomes a one-line stub, and a changed one becomes a diff.",
+      "highlights": [
+        "Zero-token maintenance: scripts hash the code each note describes, flag the note when that code changes, and find a renamed function by its body.",
+        "A cheap subagent audits only the notes that drifted. A safe-write script keeps edits inside the tree and redacts secrets.",
+        "Went from v0.1 to v0.3.2 in two weeks (about 3.9k lines of Python, 83 tests). I use it on my own projects."
+      ],
+      "tech": ["Python", "Claude Code plugins & hooks", "Markdown", "Git"],
+      "links": { "github": "https://github.com/13sambhavjain/ctx-kit", "demo": null },
+      "year": 2026,
+      "period": "Oct 2026",
+      "status": "released (v0.3.2)",
+      "category": "AI developer tooling",
+      "featured": true,
+      "motif": "A library tree whose leaves are index cards. Driving past a branch lights only its leaves (loaded on demand), and stale leaves flicker until checked."
+    },
+    {
+      "id": "opdly",
+      "title": "OPDly",
+      "oneLiner": "A clinic app for small Indian OPD clinics: QR queues, a visit record that saves as the doctor types, and dose rules the doctor controls.",
+      "description": "OPDly is built for small outpatient (OPD) clinics in India. Patients join the queue by scanning a daily QR code in Hindi or English. The doctor's visit screen loads a returning patient's history, picking a medicine fills in its dose from rules the doctor writes and tries on sample patients, and the bill, the nurses' task list and an A4 prescription all follow from the visit. It is a prototype with made-up data. No real patient data goes in until a data-protection checklist based on India's DPDP Act is complete.",
+      "highlights": [
+        "Designed before coding, starting from written requirements; 18 architecture decision records so far, each listing the alternatives considered.",
+        "9 of 10 planned prototype slices work end to end, covered by roughly 350 automated backend tests run against PostgreSQL.",
+        "One rule throughout: software suggests, the doctor decides. Every automatic feature can be switched off, and anything auto-filled (including text read from scans or dictation) waits for the doctor's confirmation.",
+        "Live updates over server-sent events, a separate document-extraction service, and an activity log the app itself can't change."
+      ],
+      "tech": ["React", "TypeScript", "Django", "Django Ninja", "FastAPI", "PostgreSQL", "Redis", "S3 / SQS / DynamoDB (local emulation)"],
+      "links": { "github": "https://github.com/13sambhavjain/OPDly", "demo": null },
+      "year": 2026,
+      "period": "Oct 2026 – ongoing",
+      "status": "prototype (made-up data, no deployment yet)",
+      "category": "Full-stack product",
+      "featured": true,
+      "motif": "A small clinic building with a QR kiosk at the door. Park in the queue and the waiting-room board calls your token."
+    },
+    {
+      "id": "cubekit",
+      "title": "cubekit",
+      "oneLiner": "A Python library on PyPI that solves a Rubik's cube the way a person does, stage by stage, explaining every step.",
+      "description": "I designed and published cubekit (`pip install cubekit`). It keeps the cube model, moves and rotations separate from a human-style 3x3 solver: layer by layer (cross, first-layer corners, second-layer edges), finished with 2-look OLL and 2-look PLL. Each stage returns its moves with a plain-language comment, so the output can be used for teaching.",
+      "highlights": [
+        "23 modules, with solver abstractions built so other solving strategies can be added.",
+        "Validated against large batches of random scrambles with per-stage checks and a multiprocessing batch runner.",
+        "Started as the Cube-Solver repo in March 2025 and was packaged for PyPI in March 2026."
+      ],
+      "tech": ["Python", "PyPI packaging", "multiprocessing"],
+      "links": { "github": "https://github.com/13sambhavjain/cubekit", "demo": "https://pypi.org/project/cubekit/" },
+      "year": 2026,
+      "period": "Mar 2025 – Mar 2026",
+      "status": "published (v0.0.1)",
+      "category": "Library / algorithms",
+      "featured": true,
+      "motif": "A giant Rubik's cube landmark that solves itself one layer at a time as you circle it, with a caption for each move."
+    },
+    {
+      "id": "codebase-onboarding",
+      "title": "Codebase-onboarding assistant (hackathon award)",
+      "oneLiner": "An LLM tool that turns an unfamiliar codebase into a guided reading plan and a quiz. Built in one day, and it won an award.",
+      "description": "Built in one day at an L&T internal hackathon (July 2026). You upload a codebase, and it generates a guided traversal plan (which parts do what, and in what order to read them) plus a short quiz to check your understanding, served as a local web app. The idea came from my own experience of learning a large legacy codebase with no documentation available to me.",
+      "highlights": [
+        "Award at the L&T internal hackathon, July 2026.",
+        "Led a small team of friends from idea to a working local web app in one day."
+      ],
+      "tech": ["Python", "LLM API", "Web UI"],
+      "links": { "github": null, "demo": null },
+      "year": 2026,
+      "period": "Jul 2026",
+      "status": "hackathon prototype",
+      "category": "Applied AI",
+      "featured": true,
+      "motif": "A trophy podium at the entrance of a hedge maze, with signposts saying 'read this first' and quiz gates you answer to pass."
+    },
+    {
+      "id": "job-pipeline",
+      "title": "Agentic job-search pipeline",
+      "oneLiner": "A personal multi-agent pipeline that finds, filters and scores job postings and tailors a resume for each, with a human approving every step.",
+      "description": "Something I'm still building for my own search. It discovers postings from company job boards, hard-filters them, scores fit against a structured career record with LLM agents, tailors a one-page LaTeX resume for each pick, and tracks everything in Google Sheets for review on my phone. Nothing is submitted without my go-ahead.",
+      "highlights": [
+        "A cheap model filters first, and a stronger model scores the rest and explains the gaps.",
+        "Human-in-the-loop by design: review in a Google Sheet, and the pipeline never types a password or submits on my behalf."
+      ],
+      "tech": ["Python", "Claude Code subagents", "Google Sheets API", "LaTeX"],
+      "links": { "github": null, "demo": null },
+      "year": 2026,
+      "period": "Jul 2026 – ongoing",
+      "status": "in progress (private repo)",
+      "category": "Applied AI",
+      "featured": false,
+      "motif": "A sorting office: postings ride a conveyor through filter gates, and only a few get stamped and packed."
+    },
+    {
+      "id": "trace-route",
+      "title": "TRACE ROUTE (this portfolio)",
+      "oneLiner": "This site: a portfolio you can drive, built as a circuit board where every chip is a section.",
+      "description": "A three.js and cannon-es world loads lazily over a pre-rendered page, so the content still reads fine without JavaScript. All of the content lives in one JSON file. A Python pipeline validates it against an allow-list schema and renders the page, a zero-JavaScript print-ready `/plain/` view, the Open Graph image and the world's data.",
+      "highlights": [
+        "A privacy gate fails the build if any name on a local, never-committed deny-list (an employer's clients, internal tools) reaches the output.",
+        "Docking, autopilot along the traces, a map and an optional game mode. Unit tests check that chips never overlap and that every dock pad is reachable.",
+        "No cookies, no trackers, and a hash-based Content Security Policy that is checked at build time."
+      ],
+      "tech": ["TypeScript", "three.js", "cannon-es", "Vite", "Python", "pydantic", "Jinja2", "Vitest", "pytest"],
+      "links": { "github": "https://github.com/13sambhavjain/the-me-web", "demo": "https://sambhavjain.dev" },
+      "year": 2026,
+      "period": "Dec 2026",
+      "status": "v1",
+      "category": "Web / 3D",
+      "featured": false,
+      "motif": "A miniature copy of this board on a chip, with a tiny buggy driving its traces."
+    },
+    {
+      "id": "cards",
+      "title": "Cards",
+      "oneLiner": "Card games as data: an engine where friends define a game's rules and then play it.",
+      "description": "It started as hand-written Texas Hold'em in Python: cards, decks, chips, betting rounds and hand ranking. I'm now designing a rules-as-data engine with a deterministic, seeded core, so any match can be replayed exactly from its action log.",
+      "highlights": [
+        "Hand-coded Hold'em with hand ranking up to a straight flush.",
+        "Currently designing the engine: declarative game specs, server-side hidden-information views, replay from an action log."
+      ],
+      "tech": ["Python"],
+      "links": { "github": "https://github.com/13sambhavjain/Cards", "demo": null },
+      "year": 2025,
+      "period": "Dec 2025 – ongoing",
+      "status": "designing the engine",
+      "category": "Systems design / games",
+      "featured": false,
+      "motif": "A plaza paved like a card table, where giant cards flip as you drive across them."
+    },
+    {
+      "id": "results-scraper",
+      "title": "IET-DAVV results scraper",
+      "oneLiner": "My college published results one student at a time and no ranks, so I built a scraper that ranked the whole batch.",
+      "description": "A Python + BeautifulSoup scraper that pulled the published results for every student in my branch (both sections) by enrolment number, compiled them into one CSV, and ranked the batch in Excel. One of my first self-started projects.",
+      "highlights": [
+        "Saw a gap (no combined results, no ranks) and closed it myself."
+      ],
+      "tech": ["Python", "BeautifulSoup"],
+      "links": { "github": "https://github.com/13sambhavjain/IET-DAVV_GetResults_WebScraping", "demo": null },
+      "year": 2023,
+      "period": "2023",
+      "status": "done",
+      "category": "Automation",
+      "featured": false,
+      "motif": "A scoreboard tower that fills in rank by rank as you drive up to it."
+    },
+    {
+      "id": "minesweeper-ai",
+      "title": "Minesweeper AI",
+      "oneLiner": "A knowledge-based agent that finds safe moves by logical inference.",
+      "description": "Implemented a knowledge-based AI agent that identifies safe moves using logical inference over a knowledge base it updates as the board is revealed.",
+      "highlights": [],
+      "tech": ["Python"],
+      "links": { "github": "https://github.com/13sambhavjain/Minesweeper-AI", "demo": null },
+      "year": 2023,
+      "period": "2023",
+      "status": "done",
+      "category": "Early AI",
+      "featured": false,
+      "motif": "A minefield of tiles. Driving onto a tile reveals numbers, and safe tiles glow once they're inferred."
+    },
+    {
+      "id": "tictactoe-ai",
+      "title": "Tic-Tac-Toe AI",
+      "oneLiner": "An unbeatable opponent built on minimax.",
+      "description": "Built an AI Tic-Tac-Toe opponent that uses the minimax algorithm for optimal play, along with the game logic.",
+      "highlights": [],
+      "tech": ["Python"],
+      "links": { "github": "https://github.com/13sambhavjain/TicTacToe-AI", "demo": null },
+      "year": 2023,
+      "period": "2023",
+      "status": "done",
+      "category": "Early AI",
+      "featured": false,
+      "motif": "A 3x3 grid painted on the ground. Park on a square and the AI answers instantly."
+    },
+    {
+      "id": "periodic-table",
+      "title": "Periodic Table website",
+      "oneLiner": "My first project: 100+ hand-written HTML pages, before college.",
+      "description": "Built before starting college: a periodic-table website in plain HTML, with more than 100 separate pages. It's where my software journey started.",
+      "highlights": [],
+      "tech": ["HTML"],
+      "links": { "github": "https://github.com/13sambhavjain/PeriodicTable_WebPages_HTMLonly", "demo": null },
+      "year": null,
+      "period": "Before college",
+      "status": "done",
+      "category": "Origin",
+      "featured": false,
+      "motif": "A plaza tiled as the periodic table, where each tile is a tiny building."
+    }
+  ],
+
+  "earlierProjects": [
+    { "title": "Food ordering system", "note": "Final-year team project: a food-ordering web app with a phpMyAdmin admin panel.", "tech": ["Node.js", "Vue.js", "SQL"] },
+    { "title": "Real-estate website", "note": "College minor project: a real-estate website on the MERN stack.", "tech": ["MongoDB", "Express", "React", "Node.js"] },
+    { "title": "PageRank", "note": "Implemented Google's PageRank to rank the nodes of a network, for the Social Networks course (grade O).", "tech": ["Python"] },
+    { "title": "Age & gender detector", "note": "Detects and classifies age and gender from images or live video with OpenCV and a CNN.", "tech": ["Python", "OpenCV", "CNN"] },
+    { "title": "Diabetes prediction", "note": "A machine-learning model that predicts diabetes.", "tech": ["Machine learning"] },
+    { "title": "IRCTC web automation", "note": "Automated IRCTC login, train search, booking and passenger details up to the payment page.", "tech": ["Robot Framework", "Selenium"] },
+    { "title": "Android music player", "note": "An Android app to play and manage a music library, with list and search.", "tech": ["Android"] }
+  ],
+
+  "skills": {
+    "groups": [
+      {
+        "name": "Languages",
+        "items": [
+          { "name": "Python", "level": "strong", "note": "Primary language for all my work" },
+          { "name": "C++", "level": "working" },
+          { "name": "SQL", "level": "working", "note": "MySQL, relational design" },
+          { "name": "JavaScript", "level": "familiar" }
+        ]
+      },
+      {
+        "name": "Software design",
+        "items": [
+          { "name": "OOP & modular architecture", "level": "strong" },
+          { "name": "API design", "level": "strong" },
+          { "name": "Logging systems", "level": "strong" },
+          { "name": "Reverse engineering", "level": "working" },
+          { "name": "Static analysis (C ASTs, call graphs)", "level": "working" }
+        ]
+      },
+      {
+        "name": "Protocols & embedded tooling",
+        "items": [
+          { "name": "CAN", "level": "working", "note": "via python-can" },
+          { "name": "UDS", "level": "working", "note": "via udsoncan / isotp" },
+          { "name": "Serial communication", "level": "working", "note": "via pyserial" }
+        ]
+      },
+      {
+        "name": "Algorithms",
+        "items": [
+          { "name": "Data structures & algorithms", "level": "strong", "note": "~680 LeetCode problems solved" }
+        ]
+      },
+      {
+        "name": "Tools",
+        "items": [
+          { "name": "Git", "level": "strong" },
+          { "name": "Linux", "level": "working" },
+          { "name": "PySide (Qt) desktop GUIs", "level": "working", "note": "used at work" },
+          { "name": "BeautifulSoup", "level": "working" }
+        ]
+      },
+      {
+        "name": "Applied AI",
+        "items": [
+          { "name": "LLM agent evaluation harnesses", "level": "working", "note": "DroidMacro" },
+          { "name": "Claude Code plugins, hooks & subagents", "level": "working", "note": "ctx-kit, job pipeline" },
+          { "name": "LLM-powered apps", "level": "working", "note": "hackathon tool" }
+        ]
+      }
+    ]
+  },
+
+  "education": [
+    {
+      "id": "iet-davv",
+      "school": "Institute of Engineering & Technology, Devi Ahilya Vishwavidyalaya (IET-DAVV)",
+      "degree": "B.E., Computer Engineering",
+      "location": "Indore, India",
+      "start": "2020-11",
+      "end": "2024-06",
+      "period": "2020 – 2024",
+      "gpa": "8.07 / 10",
+      "coursework": ["Data Structures & Algorithms", "Machine Learning", "Artificial Intelligence", "Databases", "Blockchain Fundamentals"]
+    },
+    {
+      "id": "school",
+      "school": "Sri Sathya Sai Vidya Vihar",
+      "degree": "Higher Secondary (Class XII), CBSE",
+      "location": "Indore, India",
+      "start": null,
+      "end": null,
+      "period": null,
+      "gpa": null,
+      "coursework": []
+    }
+  ],
+
+  "achievements": [
+    { "id": "hackathon-award", "title": "Award, L&T internal hackathon", "detail": "For an LLM-based codebase-onboarding tool built in one day", "date": "2026-07", "category": "recognition" },
+    { "id": "star-of-month", "title": "Star of the Month", "detail": "L&T Technology Services, March 2026", "date": "2026-03", "category": "recognition" },
+    { "id": "rating", "title": "5/5 performance rating", "detail": "The highest rating, L&T Technology Services, 2025–26 cycle", "date": "2026-03", "category": "recognition" },
+    { "id": "pypi", "title": "Published a Python package on PyPI", "detail": "cubekit, a human-style Rubik's cube solver", "date": "2026-03", "category": "open source", "link": "https://pypi.org/project/cubekit/" },
+    { "id": "leetcode", "title": "~680 LeetCode problems solved", "detail": "DSA practice has become a hobby (count as of Nov 2026)", "date": "2026-11", "category": "algorithms", "link": "https://github.com/13sambhavjain/Leetcode" },
+    { "id": "chess-captain", "title": "Led the college chess team", "detail": "In an intra-university tournament", "date": null, "category": "leadership" }
+  ],
+
+  "testScores": [
+    { "id": "gre", "test": "GRE", "score": "329", "detail": "Quant 170 · Verbal 159", "date": "2024-11", "featured": true },
+    { "id": "ielts", "test": "IELTS", "score": "7.5", "detail": "Overall band", "date": "2024-11", "featured": true }
+  ],
+
+  "interests": [
+    { "name": "Chess", "note": "Led my college team in an intra-university tournament" },
+    { "name": "Badminton", "note": "Took part in university tournaments" },
+    { "name": "Logic puzzles", "note": "Sudoku, Minesweeper" },
+    { "name": "Competitive programming", "note": "LeetCode" },
+    { "name": "Philosophy", "note": "I like to discuss philosophy" }
+  ],
+
+  "contact": {
+    "email": "13sambhavjain@gmail.com",
+    "phone": "+91-9009306660",
+    "location": "India",
+    "preferred": "email",
+    "links": {
+      "github": "https://github.com/13sambhavjain",
+      "linkedin": "https://www.linkedin.com/in/13sambhavjain"
+    },
+    "cta": "Email is the fastest way to reach me."
+  }
+}

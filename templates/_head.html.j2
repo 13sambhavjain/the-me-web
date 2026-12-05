@@ -1,0 +1,30 @@
+{# expects: page_title, page_url, theme #}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta name="author" content="{{ p.name }}">
+  <link rel="canonical" href="{{ page_url }}">
+  <meta name="theme-color" content="{{ '#0A0E0C' if theme == 'dark' else '#F7F5EF' }}">
+  <meta name="color-scheme" content="{{ theme }}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ page_url }}">
+  <meta property="og:site_name" content="{{ p.name }}">
+  <meta property="og:image" content="{{ site_url }}/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ p.name }} — {{ p.headline }}. A black circuit board with gold traces and a chip labelled SJ-01.">
+  <meta property="profile:first_name" content="{{ p.name.split()[0] }}">
+  <meta property="profile:last_name" content="{{ p.name.split()[-1] }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ description }}">
+  <meta name="twitter:image" content="{{ site_url }}/og.png">
+  <meta name="twitter:image:alt" content="{{ p.name }} — {{ p.headline }}">
+  <script type="application/ld+json">{{ json_ld | json_script }}</script>

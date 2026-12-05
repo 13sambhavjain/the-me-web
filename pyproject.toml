@@ -1,0 +1,18 @@
+[project]
+name = "portfolio-pipeline"
+version = "0.1.0"
+description = "Build-time content pipeline: content/content.json -> validated, privacy-checked, pre-rendered HTML for the Vite site."
+requires-python = ">=3.12"
+dependencies = ["jinja2>=3.1", "pydantic>=2.9", "pillow>=11"]
+
+[dependency-groups]
+dev = [
+    "pypdf>=7.2.0",
+    "pytest>=8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["pipeline/tests"]

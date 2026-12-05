@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>TRACE ROUTE · world sandbox (dev only)</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0A0E0C; color: #EDEAE0; font: 12px/1.4 ui-monospace, Menlo, monospace; overflow: hidden; }
+    #world { position: fixed; inset: 0; }
+    #dbg { position: fixed; top: 8px; right: 8px; width: 300px; max-height: calc(100% - 16px); overflow: auto; z-index: 10;
+      background: rgba(10,14,12,0.86); border: 1px solid rgba(212,168,75,0.4); border-radius: 8px; padding: 8px; }
+    #dbg.min #body { display: none; }
+    #dbg button, #dbg select { font: inherit; background: #16201b; color: #EDEAE0; border: 1px solid #2a3a32; border-radius: 4px; padding: 3px 6px; margin: 2px 2px 2px 0; cursor: pointer; }
+    #dbg button:hover { border-color: #36E2D9; }
+    #log { margin-top: 6px; max-height: 220px; overflow: auto; white-space: pre-wrap; color: #9AA59F; }
+    #log b { color: #36E2D9; font-weight: 600; }
+    #stats { color: #D4A84B; margin: 4px 0; }
+    dialog { background: #101613; color: #EDEAE0; border: 1px solid #D4A84B; border-radius: 10px; max-width: 420px; font: 14px/1.5 ui-monospace, monospace; }
+    dialog::backdrop { background: rgba(0,0,0,0.45); }
+    #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #101613; border: 1px solid #36E2D9;
+      padding: 8px 14px; border-radius: 8px; display: none; z-index: 11; }
+    #hero { position: fixed; left: 32px; top: 32px; z-index: 5; max-width: 420px; pointer-events: auto; }
+    #hero h1 { font: 700 34px/1.1 system-ui, sans-serif; margin: 0 0 8px; }
+    #hero button { font: 600 14px system-ui; padding: 10px 16px; background: #D4A84B; color: #0A0E0C; border: 0; border-radius: 6px; cursor: pointer; }
+    #near { position: fixed; left: 50%; bottom: 70px; transform: translateX(-50%); color: #36E2D9; z-index: 6; display: none; }
+  </style>
+</head>
+<body>
+  <div id="world"></div>
+  <div id="hero"><h1>Sambhav Jain</h1><p>Sandbox hero (attract mode)</p><button id="enter">Enter the board ▶</button></div>
+  <div id="near"></div>
+  <div id="dbg">
+    <div><button id="min">▾ debug</button> <span id="stats"></span></div>
+    <div id="body">
+      <div>
+        <button id="mode">mode: attract</button>
+        <button id="pause">pause</button>
+        <button id="mute">unmute</button>
+        <button id="restart">dispose+restart</button>
+      </div>
+      <div>
+        <select id="goto"></select><button id="go">goto</button>
+      </div>
+      <div>
+        <a href="?q=low" style="color:#36E2D9">?q=low</a> · <a href="?q=high" style="color:#36E2D9">?q=high</a> ·
+        <a href="?rm=1" style="color:#36E2D9">?rm=1</a> · <a href="?mock=1" style="color:#36E2D9">?mock=1</a>
+      </div>
+      <div id="coverage"></div>
+      <div id="log"></div>
+    </div>
+  </div>
+  <dialog id="panel"><h2 id="ptitle"></h2><p id="pid"></p><form method="dialog"><button>Close</button></form></dialog>
+  <div id="toast"></div>
+  <script type="module" src="/src/world/dev/sandbox.ts"></script>
+</body>
+</html>

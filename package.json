@@ -1,0 +1,29 @@
+{
+  "name": "sambhav-portfolio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.11"
+  },
+  "scripts": {
+    "content": "uv run python -m pipeline.build",
+    "dev": "npm run content && vite",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run content && tsc --noEmit && vite build && uv run python -m pipeline.check_dist",
+    "preview": "vite preview --port 4173",
+    "test": "npm run content && vitest run && uv run pytest -q"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "5.3.0",
+    "@fontsource-variable/space-grotesk": "5.3.0",
+    "cannon-es": "0.20.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

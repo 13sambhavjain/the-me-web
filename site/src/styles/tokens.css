@@ -1,0 +1,26 @@
+/* Design tokens shared by the index page and /plain/ (docs/ARCHITECTURE.md § Design tokens). */
+:root {
+  --bg: #0A0E0C;          /* deeper background */
+  --board: #101613;       /* solder mask */
+  --board-2: #141C18;
+  --gold: #D4A84B;        /* copper / ENIG */
+  --gold-dim: rgba(212, 168, 75, 0.38);
+  --gold-faint: rgba(212, 168, 75, 0.14);
+  --silk: #EDEAE0;        /* silkscreen */
+  --text: #D5D4CB;
+  --cyan: #36E2D9;        /* signal */
+  --red: #FF4A3D;         /* status LED */
+  --amber: #FFB020;
+  --muted: #9AA59F;
+  --line: rgba(237, 234, 224, 0.09);
+  --line-2: rgba(237, 234, 224, 0.16);
+
+  --font-ui: 'Space Grotesk Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --wrap: 76rem;
+  --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
+  --radius: 12px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
